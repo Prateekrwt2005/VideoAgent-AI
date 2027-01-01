@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VideoAgent — AI video workspace</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="brand"><div class="logo">V<span></span></div><div>VideoAgent<span class="subbrand">AI workspace</span></div></div>
+<button id="new" class="primary new"><span>＋</span> New analysis</button>
+<div class="nav-label">WORKSPACE</div>
+<button class="nav active" id="home">▦ <span>Overview</span></button>
+<div class="nav-label history-label">RECENT ANALYSES</div>
+<div id="history" class="history"><p>No analyses yet</p></div>
+<div class="side-foot"><div class="status-dot"></div><div>Local workspace<small>Powered by your Python backend</small></div></div>
+</aside>
+<main>
+<header><div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">New analysis</strong></div><div id="connection" class="connection"><i></i>Connecting</div></header>
+<div class="content">
+<section id="landing">
+<div class="hero"><div class="eyebrow"><span class="spark">✳</span> VIDEO INTELLIGENCE</div><h1>Make every minute<br> <em>worth knowing.</em></h1><p>Turn videos and recordings into clear insights, actionable notes, and conversations grounded in the transcript.</p></div>
+<form id="import" class="panel import">
+<div class="import-top"><div class="icon-tile">▶</div><div><h2>Start a new analysis</h2><p>Import a video or audio recording.</p></div></div>
+<div class="mode-tabs"><button class="mode selected" type="button" data-mode="url">YouTube link</button><button class="mode" type="button" data-mode="file">Upload file</button></div>
+<div id="urlbox"><label for="url">Video URL</label><div class="input-wrap"><span>↗</span><input id="url" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off"></div></div>
+<div id="filebox" hidden><label for="file" class="drop"><span class="upload-arrow">⇧</span><strong id="filename">Choose an audio or video file</strong><small>MP4, MP3, WAV and more · up to 500 MB</small><input id="file" type="file" accept="audio/*,video/*"></label></div>
+<div class="import-bottom"><label for="language">Transcription language<select id="language"><option value="auto">Auto-detect / original</option><option value="translate">Translate to English</option></select></label><button class="primary analyze" type="submit">Analyze video <span>✳</span></button></div>
+<p id="formerror" class="error" role="alert"></p>
+</form>
+<div class="features"><article><div class="feature-icon">≋</div><h3>Smart summaries</h3><p>Capture the key ideas, not the noise.</p></article><article><div class="feature-icon">☑</div><h3>Actionable insights</h3><p>Find decisions, tasks and open questions.</p></article><article><div class="feature-icon">✳</div><h3>Ask anything</h3><p>Search the transcript through natural language.</p></article></div>
+</section>
+<section id="processing" hidden class="panel processing"><div class="loader"></div><h2 id="process-title">Analyzing your video</h2><p id="stage">Queued</p><div class="progress"><div id="progressbar"></div></div><p id="progressvalue"></p><p class="muted">Whisper may take several minutes on a CPU. You can leave this tab open.</p><p id="joberror" class="error"></p><button id="back" class="secondary" type="button">New analysis</button></section>
+<section id="result" hidden>
+<div class="result-header"><div><div class="eyebrow"><span class="spark">✳</span> ANALYSIS READY</div><h1 id="title"></h1><p id="source" class="source"></p></div><button id="export" class="secondary">↓ Export notes</button></div>
+<div class="workgrid"><div class="panel insights"><div class="tabs" id="tabs"><button class="selected" data-tab="summary">Summary</button><button data-tab="action_items">Actions</button><button data-tab="key_decisions">Decisions</button><button data-tab="open_questions">Questions</button><button data-tab="transcript">Transcript</button></div><div class="panel-head"><h2 id="section-title">Summary</h2><button id="copy" class="secondary">Copy</button></div><div id="insight-text" class="insight-text"></div></div>
+<div class="panel chat"><div class="chat-head"><div class="icon-tile">✳</div><div><h2>Ask VideoAgent</h2><p>Grounded in this transcript</p></div></div><div id="messages" class="messages"><div class="empty-chat"><h3>What would you like to know?</h3><p>Ask a question about the recording.</p><button class="suggest">What are the main takeaways?</button><button class="suggest">What decisions were made?</button><button class="suggest">What should I follow up on?</button></div></div><form id="chat-form"><textarea id="question" rows="2" placeholder="Ask about this video..." maxlength="2000" required></textarea><button class="primary send" type="submit" aria-label="Send question">↑</button></form><div class="chat-foot">AI can make mistakes. Verify important details.</div></div></div>
+</section>
+</div>
+</main>
+</div>
+<script src="app.js"></script></body></html>
